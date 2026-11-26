@@ -28,19 +28,19 @@ def greet():
 
 # For example, you may want the person's name to always start with a capital letter. We are going to decorate the function so that we don't modify the structure of the greet function.
 # Recall that the title() function makes every word in a sentence start with a capital letter.
-def add_capitalize(function):
+def make_title(function):
     def wrapper():
         result = function()
         final_result  = result.title()
         return final_result
     return wrapper
 
-greet_with_capitalize = add_capitalize(greet)
-print(greet_with_capitalize())
+greet_with_title = make_title(greet)
+print(greet_with_title())
 
 # The function above shows how this works, but Python provides a cleaner way to do it. Look at the code below.
 
-@add_capitalize
+@make_title
 def print_language():
     language= input('What is your favourite programming language: ')
     return language+' is a good language'
